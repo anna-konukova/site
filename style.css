@@ -1,7 +1,7 @@
 body {
-  max-width: 860px;
+  max-width: 900px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 22px 24px 44px;
   font-family: Arial, sans-serif;
   line-height: 1.6;
   color: #24292c;
@@ -10,18 +10,29 @@ body {
 
 header {
   padding-bottom: 12px;
-  border-bottom: 2px solid #536a74;
+  border-bottom: 1px solid #c9c4b8;
 }
 
 .site-name {
-  margin: 0 0 6px;
-  font-size: 1.2rem;
+  margin: 0 0 8px;
+  color: #23464b;
+  font-family: Georgia, serif;
+  font-size: 1.25rem;
   font-weight: bold;
 }
 
 nav a {
   display: inline-block;
-  margin-right: 14px;
+  margin: 0 4px 4px 0;
+  padding: 3px 9px;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+  background-color: #e4ede8;
+  color: #23464b;
 }
 
 nav a[aria-current="page"] {
@@ -30,15 +41,99 @@ nav a[aria-current="page"] {
 
 a {
   color: #15537b;
+  text-underline-offset: 3px;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #15537b;
+  outline-offset: 3px;
 }
 
 h1, h2, h3 {
   font-family: Georgia, serif;
-  line-height: 1.25;
+  line-height: 1.22;
+  color: #23464b;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+}
+
+h2 {
+  margin-top: 0;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 24px;
+  margin: 28px 0;
+}
+
+.intro h1 {
+  margin: 0;
+}
+
+.intro figure {
+  margin: 0;
+}
+
+.intro img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.intro figcaption {
+  margin-top: 5px;
+  color: #4c5654;
+  font-size: 0.85rem;
+}
+
+.jump-link,
+button {
+  display: inline-block;
+  border: 1px solid #aebfb7;
+  border-radius: 6px;
+  padding: 6px 12px;
+  background-color: #e4ede8;
+  color: #23464b;
+  font: inherit;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.jump-link:hover,
+button:hover {
+  background-color: #d3e2da;
+}
+
+button {
+  margin: 0 5px 5px 0;
+  cursor: pointer;
 }
 
 section {
-  margin-top: 24px;
+  margin-top: 18px;
+  padding: 16px 18px;
+  border: 1px solid #dcd5c8;
+  border-radius: 8px;
+  background-color: #fffdfa;
+}
+
+/* Выделяем раздел, к которому ведёт ссылка с # в адресе. */
+section:target {
+  border-color: #96723f;
+  outline: 2px solid #96723f;
+  background-color: #fff0d6;
+  scroll-margin-top: 16px;
+}
+
+section > :last-child {
+  margin-bottom: 0;
 }
 
 table {
@@ -53,31 +148,23 @@ caption {
 }
 
 th, td {
-  border: 1px solid #687880;
+  border: 1px solid #aeb8bb;
   padding: 6px 8px;
   vertical-align: top;
 }
 
 thead {
-  background-color: #e5ecee;
-}
-
-button {
-  margin: 0 5px 5px 0;
-  padding: 6px 10px;
-  font: inherit;
-  cursor: pointer;
+  background-color: #e4ede8;
 }
 
 .artwork {
   /* Секция включает плавающую картинку целиком. */
   display: flow-root;
-  border-bottom: 1px solid #aeb8bb;
-  padding-bottom: 12px;
 }
 
 .artwork img {
   height: auto;
+  border-radius: 5px;
 }
 
 .float-left {
@@ -101,8 +188,18 @@ button {
   max-width: 400px;
 }
 
+@media (max-width: 640px) {
+  .intro {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 420px) {
   body {
+    padding: 12px;
+  }
+
+  section {
     padding: 12px;
   }
 
